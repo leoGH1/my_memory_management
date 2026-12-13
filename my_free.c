@@ -14,5 +14,10 @@
 
 void	my_free(void *ptr)
 {
-	(void)ptr;
+	t_membl	*membl;
+
+	if (!ptr)
+		return ;
+	membl = (t_membl *)ptr - 1;
+	membl->freed = true;
 }

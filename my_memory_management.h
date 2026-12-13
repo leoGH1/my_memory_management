@@ -20,15 +20,21 @@
 
 void	*my_malloc(size_t size);
 void	my_free(void *ptr);
-void	*my_realloc(void *ptr, size_t size, size_t new_size);
+void	*my_realloc(void *ptr, size_t new_size);
 void	*my_calloc(size_t nmemb, size_t size);
 
-typedef struct	s_membl
+typedef enum e_bool
 {
-	size_t	size;
-	struct s_membl	next;
-	struct s_membl	prev;
-}				t_membl;
+	false,
+	true
+}			t_bool;
 
+typedef struct s_membl
+{
+	size_t			size;
+	t_bool			freed;
+	struct s_membl	*next;
+	struct s_membl	*prev;
+}				t_membl;
 
 #endif
