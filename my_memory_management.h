@@ -25,8 +25,8 @@ void	*my_calloc(size_t nmemb, size_t size);
 
 typedef enum e_bool
 {
-	false,
-	true
+	FALSE,
+	TRUE
 }			t_bool;
 
 typedef struct s_membl

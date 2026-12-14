@@ -32,5 +32,5 @@ void	my_free(void *ptr)
 		return ;
 	membl = (t_membl *)ptr - 1;
 	ft_bzero(ptr, membl->size);
-	membl->freed = true;
+	membl->freed = TRUE;
 }

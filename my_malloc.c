@@ -26,7 +26,7 @@ static t_membl	*create_membl(t_membl **last, size_t to_alloc)
 	ptr = sbrk(to_alloc);
 	if (ptr == (void *)-1)
 		return (NULL);
-	ptr->freed = false;
+	ptr->freed = FALSE;
 	ptr->size = to_alloc - sizeof(t_membl);
 	ptr->next = NULL;
 	ptr->prev = *last;
@@ -43,7 +43,7 @@ static t_membl	*find_free_membl(t_membl *last, size_t size)
 	current = last;
 	while (current)
 	{
-		if (current->size >= size && current->freed == true)
+		if (current->size >= size && current->freed == TRUE)
 			return (current);
 		current = current->prev;
 	}
@@ -68,7 +68,7 @@ void	*my_malloc(size_t size)
 	ptr = find_free_membl(last, size);
 	if (ptr)
 	{
-		ptr->freed = false;
+		ptr->freed = FALSE;
 		return (ptr + 1);
 	}
 	ptr = create_membl(&last, to_alloc);
