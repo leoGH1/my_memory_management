@@ -18,4 +18,4 @@ void	*my_calloc(size_t nmemb, size_t size);
 
 # REMINDER
 
-Do not use simultaneously any functions that is here alongside the real ones !
+Do not use simultaneously any copied functions alongside the real ones !
